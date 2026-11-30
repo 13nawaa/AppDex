@@ -50,14 +50,14 @@ export function normalize(value) {
 }
 
 export function resourceBadge(resource) {
-  return resource.access || (resource.brand ? 'Brand asset' : resource.kind || 'Resource');
+  return resource.badge || resource.access || (resource.brand ? 'Brand asset' : resource.kind || 'Resource');
 }
 
 export const searchIndex = new Map(resources.map(resource => [
   resource.id,
   normalize([
     resource.originalName, resource.category, categoryById[resource.category].label,
-    resource.description, resource.url, resource.source, resourceBadge(resource), resource.license, resource.snippet,
+    resource.description, resource.url, resource.source, resourceBadge(resource), resource.access, resource.license, resource.snippet,
   ].join(' ')),
 ]));
 

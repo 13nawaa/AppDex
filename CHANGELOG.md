@@ -1,5 +1,13 @@
 # Notes de version d’AppDex
 
+## 1.1.1 · 30 novembre 2026
+
+- Ajout de 11 ressources issues de GitHub. Le catalogue passe à **569 ressources**.
+- Design & Inspiration : UI UX Pro Max, Taste Skill, Diagram Design, Hallmark, Frontend Slides et Jakub Krehel Skills.
+- UI & Components : AI Website Cloner Template et Stitch Design Skills.
+- Productivité : NectarLink. Code & Tokens : Archify. Animation & Motion : Scroll World.
+- Les nouvelles fiches portent un badge décrivant leur usage et indiquent leur licence dans les détails. Elles restent accessibles via le filtre Open-Source. La fiche Scroll World précise les coûts liés aux services de génération.
+
 ## 1.1.0 · 30 novembre 2026
 
 Cette version remet les vrais totaux dans le menu et ajoute des raccourcis, le mode Zen et des réglages pour la copie rapide.
