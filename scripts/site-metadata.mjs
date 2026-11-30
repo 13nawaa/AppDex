@@ -13,5 +13,9 @@ Object.assign(manifest, {
   id: deploymentUrl.pathname,
   start_url: deploymentUrl.pathname,
   scope: deploymentUrl.pathname,
+  icons: manifest.icons.map(icon => ({
+    ...icon,
+    src: new URL(icon.src.replace(/^\//, ''), deploymentUrl).pathname,
+  })),
 });
 await writeFile(manifestFile, JSON.stringify(manifest, null, 2) + '\n');

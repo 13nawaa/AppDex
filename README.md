@@ -2,6 +2,8 @@
 
 AppDex est un annuaire de ressources pour le design web et le développement assisté par IA. Il rassemble plus de 500 références dans un catalogue consultable sans compte.
 
+[Ouvrir AppDex](https://13nawaa.github.io/AppDex/) · [Notes de version](CHANGELOG.md)
+
 ## Fonctionnalités
 
 - Recherche Spotlight avec `Ctrl + K` ou `⌘ + K`
@@ -9,6 +11,7 @@ AppDex est un annuaire de ressources pour le design web et le développement ass
 - Favoris, sélection et suggestions enregistrés dans le navigateur
 - Fiches Quick Look avec liens officiels, commandes d’installation et ressources similaires
 - Panier IA qui génère du Markdown pour Cursor, Claude ou v0
+- Copie rapide au clavier, réglages, mode Zen et historique des cinq dernières fiches
 
 ## Démarrage local
 
@@ -44,4 +47,4 @@ APPDEX_SITE_URL=https://13nawaa.github.io/AppDex/ npm run build
 
 Le code AppDex est publié sous [licence MIT](LICENSE). Les marques, logos, ressources référencées et éléments de l’identité visuelle restent soumis à leurs conditions respectives. Consulte le site de chaque ressource pour ses conditions d’utilisation.
 
-Les logos tiers sont chargés depuis l’AppDex existant. Une icône de catégorie s’affiche si un logo est indisponible. Pour utiliser un miroir des images, configure `VITE_APPDEX_LOGO_ORIGIN` avec l’origine du miroir.
+Les logos disponibles dans `public/marks/` sont servis avec le site. Pour les ressources sans fichier local, AppDex essaie Unavatar puis affiche un monogramme si le logo reste indisponible. Pour utiliser un miroir des images, définis `VITE_APPDEX_LOGO_ORIGIN` à la compilation.

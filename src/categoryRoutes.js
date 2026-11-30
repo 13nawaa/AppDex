@@ -22,8 +22,6 @@ export const categorySlugs = Object.freeze({
 const categoryBySlug = new Map(Object.entries(categorySlugs).map(([category, slug]) => [slug, category]));
 categoryBySlug.set('favorites', 'favorites');
 
-export const homeTitle = 'AppDex — The AI-Dev Resource Index (Icons, Logos, Fonts & UI)';
-
 function cleanQuery(query) {
   return query.trim().slice(0, 120);
 }

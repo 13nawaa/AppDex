@@ -1,10 +1,12 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { LayoutGroup, motion } from 'framer-motion';
 import { Check, Search, X, Zap } from 'lucide-react';
 import { categories, categoryById } from './catalogue';
 import { findResources, readPreference, storePreference } from './resourceSearch';
 
-export const glassSpring = { type: 'spring', stiffness: 450, damping: 35 };
+import { AppToaster } from './Notifications';
+
+export const glassSpring = { type: 'spring', stiffness: 450, damping: 36, mass: 0.8 };
 export const tap = { scale: 0.97 };
 
 export function Segmented({ id, label, options, value, onChange, className = '' }) {
@@ -37,7 +39,7 @@ export function Dialog({ children, onClose, label, className = '', focusInput = 
   }, [focusInput]);
   return (
     <motion.dialog ref={ref} className={`dialog ${className}`} aria-label={label}
-      initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={glassSpring}
+      initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={glassSpring}
       onCancel={event => { event.preventDefault(); onClose(); }}
       onClick={event => { if (event.target === ref.current) onClose(); }}>
       <div className="dialog-inner">
@@ -45,11 +47,12 @@ export function Dialog({ children, onClose, label, className = '', focusInput = 
           autoFocus={!focusInput} whileTap={tap}><X size={19} /></motion.button>
         {children}
       </div>
+      <AppToaster id="dialog" />
     </motion.dialog>
   );
 }
 
-export function Spotlight({ initialQuery, onClose, onOpen, onCopy, onShowResults, Mark, CopyControl, copiedSource, notice }) {
+export function Spotlight({ initialQuery, onClose, onOpen, onCopy, onShowResults, Mark, CopyControl, copiedSource }) {
   const [query, setQuery] = useState(initialQuery);
   const [active, setActive] = useState(0);
   const listRef = useRef(null);
@@ -89,7 +92,7 @@ export function Spotlight({ initialQuery, onClose, onOpen, onCopy, onShowResults
       <div className="spotlight-results" id="spotlight-results" ref={listRef} role="listbox" aria-label="Matching resources">
         {results.map((item, index) => (
           <motion.div key={item.id} id={`spotlight-${item.id}`} role="option" aria-selected={index === active}
-            className="spotlight-result spotlight-open" onClick={() => onOpen(item)} whileTap={tap}
+            className="spotlight-result" onClick={() => onOpen(item)} whileTap={tap}
             onPointerMove={event => { if (event.pointerType === 'mouse' && active !== index) setActive(index); }}>
             <Mark resource={item} />
             <span><strong>{item.name}</strong><small>{categoryById[item.category].label}</small></span>
@@ -104,12 +107,11 @@ export function Spotlight({ initialQuery, onClose, onOpen, onCopy, onShowResults
           copied={copiedSource === `spotlight-${result.id}`} onClick={() => onCopy(result)}
           accessibleLabel={`Copy for AI · ${result.name}`} />}
       </div>
-      <span className="sr-only" role="status">{notice?.message}</span>
     </Dialog>
   );
 }
 
-const suggestionKey = 'appdex-suggestions-v1';
+export const suggestionKey = 'appdex-suggestions-v1';
 
 export function SuggestResource({ onClose }) {
   const [saved, setSaved] = useState(false);
@@ -147,7 +149,7 @@ export function SuggestResource({ onClose }) {
     <Dialog label="Suggest a Site" onClose={onClose} className="suggest-dialog" focusInput>
       <h2 className="power-dialog-title">Suggest a Site</h2>
       {saved ? (
-        <motion.div className="suggest-success" role="status" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
+        <motion.div className="suggest-success" role="status" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}>
           <Check size={27} /><strong>Suggestion saved on this device</strong>
           <motion.button type="button" className="button" whileTap={tap} onClick={() => setSaved(false)}>Suggest another site</motion.button>
         </motion.div>
